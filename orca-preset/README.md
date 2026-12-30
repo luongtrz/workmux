@@ -51,6 +51,7 @@ wm sync                  # sync lại .env / symlink cho mọi worktree
 
 | Phím tắt | Tác dụng |
 | --- | --- |
+| `Alt+t` | Mở **tab terminal mới** ngay trong cùng thư mục hiện tại |
 | `Alt+b` | Bật/tắt **sidebar trái** |
 | `Alt+d` | Mở popup **Dashboard TUI** (chia đôi danh sách + preview) |
 | `Alt+n` | Nhập tên nhánh để tạo worktree + agent ngay |

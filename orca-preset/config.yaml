@@ -15,6 +15,12 @@ dashboard:
   preview_size: 60
   close_on_jump: true
 
+# Mặc định chỉ mở 1 pane toàn màn hình cho thoáng (không chia đôi bị gò bó)
+# Muốn mở thêm terminal trong cùng worktree thì bấm Alt+t để mở tab mới
+panes:
+  - command: <agent>
+    focus: true
+
 # Sidebar cố định bên trái giống Orca
 sidebar:
   position: left          # "left" hoặc "top"

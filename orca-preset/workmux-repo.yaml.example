@@ -19,17 +19,22 @@ files:
 # post_create:
 #   - pnpm install --frozen-lockfile --prefer-offline
 
-# 3. Layout 2 pane thoáng cho màn hình có sidebar bên trái:
-#    Bên trái (60%): Agent chính (focus sẵn)
-#    Bên phải (40%): Shell trống để gõ lệnh git / chạy test / dev server
+# 3. Mặc định 1 pane toàn màn hình chạy agent cho thoáng giống Orca
+#    Cần terminal riêng thì bấm Alt+t để mở tab mới ngay trong cùng worktree
 panes:
   - command: <agent>
     focus: true
-  - split: horizontal
-    percentage: 40
 
-# 4. Layout phụ — mở song song 2 agent trong cùng 1 worktree bằng cờ `-l dual`
+# 4. Layout phụ (chỉ dùng khi muốn chia màn hình):
+#    - wm feat-a -l split  -> agent trái + shell phải
+#    - wm feat-a -l dual   -> claude + codex song song 50/50
 layouts:
+  split:
+    panes:
+      - command: <agent>
+        focus: true
+      - split: horizontal
+        percentage: 40
   dual:
     panes:
       - command: claude
