@@ -10,12 +10,6 @@ merge_strategy: rebase
 # Hậu tố __worktrees giúp nhận diện đúng tên repo
 worktree_dir: __WORKTREE_DIR__
 
-# Mỗi worktree = 1 tmux session riêng (giống workspace trong Orca)
-# => Mở 5-6 tab AI bằng Alt+t trong worktree nào thì chỉ nằm gọn trong worktree đó
-mode: session
-window_prefix: "{project}/"
-default_session: dev
-
 # Dashboard TUI chia đôi giống Orca (danh sách bên này, live preview bên kia)
 dashboard:
   layout: side_by_side
@@ -33,7 +27,7 @@ sidebar:
   position: left          # "left" hoặc "top"
   width: 30               # gọn để dành chỗ cho pane code/agent
   layout: tiles           # "tiles" (dạng thẻ đủ thông tin) hoặc "compact" (1 dòng)
-  group_by: session       # gom nhóm sidebar theo từng worktree session
+  group_by: project       # gom nhóm sidebar theo tên repo
   collapse_stale: false   # giữ nguyên danh sách, không tự gập agent khi đang làm việc
   enter_action: focus     # bấm Enter nhảy thẳng vào pane agent
 
