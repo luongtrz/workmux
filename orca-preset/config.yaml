@@ -1,0 +1,27 @@
+# Agent mặc định khi dùng placeholder <agent> (đổi nóng bằng cờ -a codex / -a claude / -a agy)
+agent: claude
+
+# Luôn tách worktree mới từ nhánh chính thay vì nhánh đang checkout dở
+# (Repo dùng nhánh `dev` sẽ ghi đè `main_branch: dev` trong .workmux.yaml)
+base_branch: auto
+merge_strategy: rebase
+
+# Gom toàn bộ worktree vào một thư mục cố định (install.sh tự điền đường dẫn phù hợp)
+worktree_dir: __WORKTREE_DIR__
+
+# Dashboard TUI chia đôi giống Orca (danh sách bên này, live preview bên kia)
+dashboard:
+  layout: side_by_side
+  preview_size: 60
+  close_on_jump: true
+
+# Sidebar cố định bên trái giống Orca
+sidebar:
+  position: left          # "left" hoặc "top"
+  width: 30               # gọn để dành chỗ cho pane code/agent
+  layout: tiles           # "tiles" (dạng thẻ đủ thông tin) hoặc "compact" (1 dòng)
+  group_by: project       # gom nhóm các worktree theo từng repo
+  collapse_stale: false   # giữ nguyên danh sách, không tự gập agent khi đang làm việc
+  enter_action: focus     # bấm Enter nhảy thẳng vào pane agent
+
+nerdfont: true

@@ -1,0 +1,39 @@
+# Mẫu .workmux.yaml tối giản theo kiểu Orca
+# Copy thành .workmux.yaml ở thư mục gốc repo (và thêm /.workmux.yaml vào .git/info/exclude nếu không muốn commit)
+
+# Bỏ comment nếu repo phát triển trên nhánh khác (vd: dev)
+# main_branch: dev
+# base_branch: dev
+
+# 1. File bị gitignore cần kéo sang worktree mới
+files:
+  copy:
+    - .env
+    # - .env.local
+    # - backend/.env
+    # - apps/*/.env
+  # symlink:
+  #   - .turbo
+
+# 2. Lệnh chạy ngay sau khi tạo worktree (giữ nhẹ vì chạy trước khi mở window tmux)
+# post_create:
+#   - pnpm install --frozen-lockfile --prefer-offline
+
+# 3. Layout 2 pane thoáng cho màn hình có sidebar bên trái:
+#    Bên trái (60%): Agent chính (focus sẵn)
+#    Bên phải (40%): Shell trống để gõ lệnh git / chạy test / dev server
+panes:
+  - command: <agent>
+    focus: true
+  - split: horizontal
+    percentage: 40
+
+# 4. Layout phụ — mở song song 2 agent trong cùng 1 worktree bằng cờ `-l dual`
+layouts:
+  dual:
+    panes:
+      - command: claude
+        focus: true
+      - command: codex
+        split: horizontal
+        percentage: 50

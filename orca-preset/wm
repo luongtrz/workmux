@@ -1,0 +1,91 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Launcher gọn nhẹ cho tmux + workmux theo kiểu Orca:
+#   wm                 -> vào tmux session "dev" và tự bật sidebar trái
+#   wm <nhánh> [flags] -> tạo worktree mới + agent + chia pane ngay (vd: wm feat-a, wm fix-b -a codex)
+#   wm open <nhánh>    -> mở lại worktree có sẵn
+#   wm rm <nhánh>      -> xóa worktree + đóng tab tmux
+#   wm dash            -> mở Dashboard TUI (tab worktrees)
+#   wm ls              -> liệt kê worktree
+#   wm sync            -> sync lại .env / symlink cho mọi worktree
+
+SESSION="${WM_SESSION:-dev}"
+CWD="$PWD"
+
+ensure_session_with_sidebar() {
+  if ! tmux has-session -t "$SESSION" 2>/dev/null; then
+    tmux new-session -d -s "$SESSION" -c "$CWD"
+  fi
+  tmux run-shell -t "$SESSION" "workmux sidebar on" >/dev/null 2>&1 || true
+}
+
+run_in_session() {
+  local quoted_args=""
+  local a
+  for a in "$@"; do
+    quoted_args+=" $(printf '%q' "$a")"
+  done
+  tmux run-shell -t "$SESSION" "cd $(printf '%q' "$CWD") && workmux${quoted_args}"
+}
+
+cmd="${1:-}"
+case "$cmd" in
+  -h|--help|help)
+    cat <<'EOF'
+Usage:
+  wm                  Vào workspace tmux (tự bật sidebar trái)
+  wm <branch> [...]   Tạo worktree mới + agent + chia pane (vd: wm feat-a -a codex)
+  wm open <branch>    Mở lại worktree đã có
+  wm rm <branch>      Xóa worktree + đóng window tmux
+  wm dash             Mở Dashboard TUI (danh sách + preview chia đôi)
+  wm ls               Xem danh sách worktree
+  wm sync             Sync lại .env/file symlink cho mọi worktree
+  wm sidebar [on|off] Bật/tắt sidebar trái
+EOF
+    ;;
+  dash|dashboard)
+    shift
+    exec workmux dashboard -t worktrees "$@"
+    ;;
+  ls|list)
+    shift
+    exec workmux ls "$@"
+    ;;
+  open)
+    if [[ -n "${TMUX:-}" ]]; then
+      workmux sidebar on >/dev/null 2>&1 || true
+      exec workmux "$@"
+    fi
+    ensure_session_with_sidebar
+    run_in_session "$@"
+    exec tmux attach-session -t "$SESSION"
+    ;;
+  rm|remove|merge|rebase|rename|close|path|status|sync-files|init|setup|config|resurrect)
+    exec workmux "$@"
+    ;;
+  sync)
+    shift
+    exec workmux sync-files --all "$@"
+    ;;
+  sidebar)
+    exec workmux "$@"
+    ;;
+  "")
+    if [[ -n "${TMUX:-}" ]]; then
+      exec workmux sidebar on
+    fi
+    ensure_session_with_sidebar
+    exec tmux attach-session -t "$SESSION"
+    ;;
+  *)
+    if [[ -n "${TMUX:-}" ]]; then
+      workmux sidebar on >/dev/null 2>&1 || true
+      exec workmux add "$@"
+    fi
+    ensure_session_with_sidebar
+    # Chạy workmux add bên trong tmux để backend luôn là tmux (không rơi về wezterm)
+    run_in_session add "$@"
+    exec tmux attach-session -t "$SESSION"
+    ;;
+esac
