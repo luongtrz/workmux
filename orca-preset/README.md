@@ -51,14 +51,16 @@ wm sync                  # sync lại .env / symlink cho mọi worktree
 
 | Phím tắt | Tác dụng |
 | --- | --- |
-| `Alt+t` | Mở **tab terminal mới** ngay trong cùng thư mục hiện tại |
+| `Alt+t` | Mở **tab AI/terminal mới** gọn bên trong worktree session hiện tại |
 | `Alt+w` | Đóng **tab hiện tại** *(hỏi xác nhận `y/n`)* |
-| `Alt+b` | Bật/tắt **sidebar trái** |
+| `Alt+r` | **Đổi tên tab** chat (vd: `api`, `ui`, `review`, `test`) |
+| `Alt+s` | Mở **cây worktree + các tab AI** bên trong từng worktree (`choose-tree`) |
+| `Alt+b` | Bật/tắt **sidebar trái** (gom nhóm theo từng worktree session) |
 | `Alt+d` | Mở popup **Dashboard TUI** (chia đôi danh sách + preview) |
-| `Alt+n` | Nhập tên nhánh để tạo worktree + agent ngay |
+| `Alt+n` | Nhập tên nhánh để tạo worktree session mới + agent |
 | `Alt+a` | Nhảy về **agent gần nhất** |
 | `Alt+←/→/↑/↓` | Chuyển qua lại giữa các pane |
-| `Alt+1`..`Alt+9` | Chuyển tab/window |
+| `Alt+1`..`Alt+9` | Chuyển tab bên trong worktree hiện tại |
 | `Ctrl+b` rồi `r` | Reload `~/.tmux.conf` |
 
 *(Vẫn giữ phím tắt cũ `Ctrl+b` + `Ctrl+t` / `Ctrl+s` / `Tab`.)*

@@ -70,9 +70,9 @@ done
 
 if [[ -z "$WORKTREE_DIR" ]]; then
   if [[ -d "${HOME}/externaldata" ]]; then
-    WORKTREE_DIR="${HOME}/externaldata/.workmux/{project}"
+    WORKTREE_DIR="${HOME}/externaldata/.workmux/{project}__worktrees"
   else
-    WORKTREE_DIR="${HOME}/.workmux/{project}"
+    WORKTREE_DIR="${HOME}/.workmux/{project}__worktrees"
   fi
 fi
 
