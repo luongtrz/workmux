@@ -27,7 +27,7 @@ sidebar:
   position: left          # "left" hoặc "top"
   width: 30               # gọn để dành chỗ cho pane code/agent
   layout: tiles           # "tiles" (dạng thẻ đủ thông tin) hoặc "compact" (1 dòng)
-  group_by: project       # gom nhóm sidebar theo tên repo
+  group_by: worktree      # gom nhóm sidebar theo từng worktree (giữ chung 1 tmux session)
   collapse_stale: false   # giữ nguyên danh sách, không tự gập agent khi đang làm việc
   enter_action: focus     # bấm Enter nhảy thẳng vào pane agent
 

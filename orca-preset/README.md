@@ -55,7 +55,7 @@ wm sync                  # sync lại .env / symlink cho mọi worktree
 | `Alt+w` | Đóng **tab hiện tại** *(hỏi xác nhận `y/n`)* |
 | `Alt+r` | **Đổi tên tab** chat (vd: `api`, `ui`, `review`, `test`) |
 | `Alt+s` | Mở **cây worktree + các tab AI** bên trong từng worktree (`choose-tree`) |
-| `Alt+b` | Bật/tắt **sidebar trái** (gom nhóm theo từng worktree session) |
+| `Alt+b` | Bật/tắt **sidebar trái** (gom nhóm theo từng **worktree**, chung 1 tmux session) |
 | `Alt+d` | Mở popup **Dashboard TUI** (chia đôi danh sách + preview) |
 | `Alt+n` | Nhập tên nhánh để tạo worktree session mới + agent |
 | `Alt+a` | Nhảy về **agent gần nhất** |
