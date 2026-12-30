@@ -697,6 +697,8 @@ pub enum SidebarGroupBy {
     None,
     /// One section per repository.
     Project,
+    /// One section per worktree (derived from path, keeps one tmux session).
+    Worktree,
     /// One section per multiplexer session.
     Session,
 }

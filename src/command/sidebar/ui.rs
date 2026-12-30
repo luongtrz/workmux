@@ -612,6 +612,7 @@ fn hint_line(app: &SidebarApp, width: usize) -> Line<'static> {
         None => {
             let by = match app.configured_group_by {
                 Some(crate::config::SidebarGroupBy::Session) => "session",
+                Some(crate::config::SidebarGroupBy::Worktree) => "worktree",
                 _ => "project",
             };
             (

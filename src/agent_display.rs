@@ -28,7 +28,7 @@ pub fn extract_worktree_name(
 
 /// Derive a worktree name from a filesystem path by matching known worktree
 /// directory patterns. Pure string/path-component parsing, no filesystem I/O.
-fn derive_worktree_name_from_path(path: &Path) -> (String, bool) {
+pub fn derive_worktree_name_from_path(path: &Path) -> (String, bool) {
     let components: Vec<_> = path
         .components()
         .filter_map(|c| c.as_os_str().to_str())
@@ -74,6 +74,11 @@ pub fn extract_project_name(path: &Path) -> String {
                     .strip_suffix("__worktrees")
                     .unwrap_or(&name_str)
                     .to_string();
+            }
+            if name_str == ".worktrees"
+                && let Some(parent_name) = ancestor.parent().and_then(|p| p.file_name())
+            {
+                return parent_name.to_string_lossy().to_string();
             }
         }
     }

@@ -5,7 +5,7 @@ use std::collections::{HashMap, HashSet};
 use std::path::PathBuf;
 use std::time::{SystemTime, UNIX_EPOCH};
 
-use crate::agent_display::extract_project_name;
+use crate::agent_display::{derive_worktree_name_from_path, extract_project_name};
 use crate::config::{SidebarGroupBy, SidebarPosition, SidebarSort, StatusIcons};
 use crate::git::GitStatus;
 use crate::github::{CheckSummary, PrSummary};
@@ -92,6 +92,21 @@ fn default_stale_threshold_secs() -> u64 {
 pub fn group_label(agent: &AgentPane, group_by: SidebarGroupBy) -> String {
     let raw = match group_by {
         SidebarGroupBy::Project => extract_project_name(&agent.path),
+        SidebarGroupBy::Worktree => {
+            let project = extract_project_name(&agent.path);
+            let (worktree, is_main) = derive_worktree_name_from_path(&agent.path);
+            let label = if is_main {
+                project
+            } else if project.is_empty() {
+                worktree
+            } else {
+                format!("{project}/{worktree}")
+            };
+            match &agent.remote {
+                Some(remote) => crate::remote::agents::label(&label, &remote.at.remote),
+                None => label,
+            }
+        }
         // A remote agent no local pane relays is in no session.
         SidebarGroupBy::Session => match &agent.remote {
             Some(remote) if agent.session.is_empty() => format!("@{}", remote.at.remote),
@@ -817,6 +832,27 @@ mod tests {
             UNKNOWN_GROUP_LABEL
         );
         assert_eq!(group_label(&a, SidebarGroupBy::Project), "api");
+        assert_eq!(group_label(&a, SidebarGroupBy::Worktree), "api/w1");
+    }
+
+    #[test]
+    fn group_label_worktree_handles_subdirectories_and_main_repo() {
+        let mut wt_sub = agent("/tmp/sweetwo__worktrees/feat-auth/backend");
+        wt_sub.window_name = "claude".to_string();
+        assert_eq!(
+            group_label(&wt_sub, SidebarGroupBy::Worktree),
+            "sweetwo/feat-auth"
+        );
+
+        let mut wt_dot = agent("/tmp/sweetwo/.worktrees/fix-ui");
+        wt_dot.window_name = "agy".to_string();
+        assert_eq!(
+            group_label(&wt_dot, SidebarGroupBy::Worktree),
+            "sweetwo/fix-ui"
+        );
+
+        let main = agent("/tmp/sweetwo");
+        assert_eq!(group_label(&main, SidebarGroupBy::Worktree), "sweetwo");
     }
 
     #[test]

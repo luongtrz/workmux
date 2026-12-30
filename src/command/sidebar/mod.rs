@@ -340,8 +340,11 @@ pub(crate) fn parse_sidebar_group_by(raw: &str) -> Result<Option<crate::config::
     match raw.trim().to_lowercase().as_str() {
         "none" | "off" | "flat" => Ok(None),
         "project" => Ok(Some(crate::config::SidebarGroupBy::Project)),
+        "worktree" => Ok(Some(crate::config::SidebarGroupBy::Worktree)),
         "session" => Ok(Some(crate::config::SidebarGroupBy::Session)),
-        other => bail!("invalid sidebar grouping {other:?}; expected none, project or session"),
+        other => {
+            bail!("invalid sidebar grouping {other:?}; expected none, project, worktree or session")
+        }
     }
 }
 
@@ -351,6 +354,7 @@ pub(crate) fn group_by_option_value(
     match group_by {
         None | Some(crate::config::SidebarGroupBy::None) => "none",
         Some(crate::config::SidebarGroupBy::Project) => "project",
+        Some(crate::config::SidebarGroupBy::Worktree) => "worktree",
         Some(crate::config::SidebarGroupBy::Session) => "session",
     }
 }
@@ -435,6 +439,10 @@ mod tests {
             Some(crate::config::SidebarGroupBy::Project)
         );
         assert_eq!(
+            parse_sidebar_group_by("worktree").unwrap(),
+            Some(crate::config::SidebarGroupBy::Worktree)
+        );
+        assert_eq!(
             parse_sidebar_group_by("session").unwrap(),
             Some(crate::config::SidebarGroupBy::Session)
         );
@@ -446,6 +454,7 @@ mod tests {
         for mode in [
             None,
             Some(crate::config::SidebarGroupBy::Project),
+            Some(crate::config::SidebarGroupBy::Worktree),
             Some(crate::config::SidebarGroupBy::Session),
         ] {
             assert_eq!(
